@@ -42,16 +42,17 @@ print(response)
 from client import register_workflow
 
 response = register_workflow('example_workflow.py')
-print(response)```
+print(response)
+```
 
 * Getting Details of a PE:
 
-```python
-Copy code
+```
 from client import get_pe
 
 pe_details = get_pe('example_pe')
-print(pe_details)```
+print(pe_details)
+```
 
 * Getting Details of a Workflow:
 
@@ -59,22 +60,27 @@ print(pe_details)```
 from client import get_workflow
 
 workflow_details = get_workflow('example_workflow')
-print(workflow_details)```
+print(workflow_details)
+```
 
 * Performing a Semantic Search:
+
 ```
 from client import search_registry_semantic
 
 results = search_registry_semantic("anomaly detection")
 for result in results:
-    print(result)```
+    print(result)
+```
 
 * Running a Workflow:
 
-```from client import run_workflow
+```
+from client import run_workflow
 
 run_response = run_workflow('example_workflow', execution_mode='multiprocess')
-print(run_response)```
+print(run_response)
+```
 
 ### Examples
 
@@ -87,17 +93,20 @@ register_pe('IsPrime.py')
 
 # Search for the PE
 search_results = search_registry_literal('prime')
-print(search_results)```
+print(search_results)
+```
 
 * Example 2: Running a Workflow
 
-```from client import register_workflow, run_workflow
+```
+from client import register_workflow, run_workflow
 
 # Register a workflow
 register_workflow('AstroPhysics.py')
 
 # Run the workflow in parallel mode
-run_workflow('AstroPhysics', execution_mode='multiprocess')```
+run_workflow('AstroPhysics', execution_mode='multiprocess')
+```
 
 
 
