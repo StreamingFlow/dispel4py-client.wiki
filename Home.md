@@ -33,7 +33,8 @@ This section covers how to use the client functions provided by client.py direct
 from client import register_pe
 
 response = register_pe('example_pe.py')
-print(response)```
+print(response)
+```
 
 * Registering a Workflow:
 
