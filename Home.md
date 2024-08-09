@@ -4,7 +4,7 @@
 
 This section provides a comprehensive overview of the Command Line Interface (CLI) options available in the laminar.py script. These commands allow users to interact with the Laminar framework to manage and execute workflows and Processing Elements (PEs).
 
-First you should to register: `python register.py'. Then you should start the cli: `python laminar.py'. This will ask you the username and password that you used in the registration steps
+First you should to register: `python register.py`. Then you should start the cli: `python laminar.py`. This will ask you the username and password that you used in the registration steps
 
 CLI Commands
 * help: Displays the available commands and their usage.
