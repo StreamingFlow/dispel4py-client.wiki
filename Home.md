@@ -111,6 +111,7 @@ Description: This function is called to read the data from a file in the current
 • IsPrime - IsPrime (ID 199)
 • NumberProducer - NumberProducer (ID 200)
 • PrintPrime - PrintPrime (ID 201)
+
 ```
 * register_workflow <workflow_file>: Registers a new workflow from the specified file. If the workflow or any of its PEs are already registered, the command won't register them again. 
 ```
@@ -239,6 +240,7 @@ Encoding query as text...
 3   193     AggregateDataPE  AggregateDataPE - Aggregate data from a sequen...           0.221354
 6   196     NormalizeDataPE  This pe normalizes the temperature of a record...           0.214477
 [<module_name_1723495129_1.AnomalyDetectionPE object at 0x3309f41f0>, <module_name_1723495326_3.IsPrime object at 0x3309f5690>, <module_name_1723495129_1.AlertingPE object at 0x3309f7d60>, <module_name_1723495129_1.AggregateDataPE object at 0x3309f4520>, <module_name_1723495129_1.NormalizeDataPE object at 0x3309f4ca0>]
+
 (laminar) describe 195 --source_code
 PE name: AnomalyDetectionPE
 inputconnections: {'input': {'name': 'input'}} 
@@ -264,7 +266,6 @@ class AnomalyDetectionPE(IterativePE):
         else:
             data['anomaly'] = False
         return data
-
 ```
 
 * code_recommendation <code_snippet>: Recommends code snippets based on the provided code snippet.
@@ -304,7 +305,7 @@ Pruning 2 [1, 2]
 1   189          CountWords  CountWords - Count the number of words in the ...    5.0                 def __init__(self):
 2   194          AlertingPE                                  AlertingPE class.    5.0           def _process(self, data):
 [<module_name_1723495129_1.AnomalyDetectionPE object at 0x331c718a0>, <module_name_1723495129_1.AnomalyDetectionPE object at 0x331c733d0>, <module_name_1723495120_0.CountWords object at 0x331c73580>, <module_name_1723495129_1.AlertingPE object at 0x331c717e0>]
-
+```
 * run_workflow <workflow_name_or_id> <execution_mode>: Executes a workflow in the specified mode (sequential, multiprocess, redis).
 bash
 ```
