@@ -1,5 +1,14 @@
 # Usuar Manual
 
+## Installation Steps
+
+ * First install the **client** following the [the client instructions](https://github.com/StreamingFlow/dispel4py-client?tab=readme-ov-file#laminar-client-instructions)
+
+ * Then install the **sever** (if using the same computing environment (e.g. laptop) in another terminal tab), using the [sever instructions](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#laminar-server-installation-and-execution). We recommend to install it using the [dockerize option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution).
+
+ * Finally install the **execution-engine** (if using the same computing environment (e.g. laptop) in another terminal tab), using the [execution engine](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#laminar-execution-instructions). We recommend to install it using the [dockerize option](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#docker).
+
+
 ## CLI Options (laminar.py)
 
 This section provides a comprehensive overview of the Command Line Interface (CLI) options available in the laminar.py script. These commands allow users to interact with the Laminar framework to manage and execute workflows and Processing Elements (PEs).
