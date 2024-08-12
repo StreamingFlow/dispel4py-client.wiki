@@ -115,6 +115,10 @@ Found workflows
 ```
 * describe <pe_or_workflow_name_or_id> <--source code>: Provides a detailed description of a specific PE or workflow. If flag --source_code or -sc, is provided, the source code of the workflow or PE will be printed. 
 ```
+(laminar) help describe
+It provides the information on PEs or workflow by its name
+Usage: describe [identifier] [--source_code | -sc]
+
 (laminar) describe 189 -sc
 PE name: CountWords
 inputconnections: {'input': {'name': 'input', 'grouping': [0]}} 
