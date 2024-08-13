@@ -2,18 +2,30 @@
 
 ## Installation Steps
 
- * First install the **client** following the [the client instructions](https://github.com/StreamingFlow/dispel4py-client?tab=readme-ov-file#laminar-client-instructions)
+ * First, follow the instructions provided in the [the client](https://github.com/StreamingFlow/dispel4py-client?tab=readme-ov-file#laminar-client-instructions)
+    ** **Important**: Configure the `SERVER_URL` in [config.ini](https://github.com/StreamingFlow/dispel4py-client/blob/main/config.ini) file as per your server's address. By default, it is set for local operation.
 
- * Then install the **sever** (if using the same computing environment (e.g. laptop) in another terminal tab), using the [sever instructions](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#laminar-server-installation-and-execution). We recommend to install it using the [dockerize option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution).
 
- * Finally install the **execution-engine** (if using the same computing environment (e.g. laptop) in another terminal tab), using the [execution engine](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#laminar-execution-instructions). We recommend to install it using the [dockerize option](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#docker).
+ * Then install the **sever** (if you configure laminar locally (e.g. laptop), do this in another terminal tab), using the [sever instructions](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#laminar-server-installation-and-execution). 
+    ** **Recommendation**: Use the [Dockerized option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution) for installation. 
+    ** **Note**: For local installations, ensure that the server’s Docker Compose is running continuously.
+
+ * Finally install the **execution-engine** (if you configure laminar locally (e.g. laptop), do this in another terminal tab), using the [execution engine](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#laminar-execution-instructions). 
+     ** **Recommendation**: Use the [Dockerized option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution) for installation. 
+    ** **Note**: For local installations, ensure that the server’s Docker Compose is running continuously.
+
+    **  ** **Important**:  Configure the `multi` and `dynamic` mappings (e.g number of processes, redis_ip, redis_port) in the [config.ini](https://github.com/StreamingFlow/dispel4py-execution/blob/main/config.ini) file as per your requirements.
+
 
 
 ## CLI Options (laminar.py)
 
 This section provides a comprehensive overview of the Command Line Interface (CLI) options available in the laminar.py script. These commands allow users to interact with the Laminar framework to manage and execute workflows and Processing Elements (PEs).
 
-First you should to register: `python register.py`. Then you should start the cli: `python laminar.py`. This will ask you the username and password that you used in the registration steps
+First you should to register: `python register.py`. Then you should start the cli: 
+```python laminar.py`. 
+
+This will ask you the username and password that you used in the registration steps
 
 CLI Commands
 * help: Displays the available commands and their usage.
@@ -489,12 +501,13 @@ graph.connect(isprime, 'output', printprime, 'input')
 client = d4pClient()
 
 #Create User and Login 
-print("\n Create User and Login \n")
-client.register("root","root")
+#print("\n Create User and Login \n")
+#client.register("root","root")
+
 client.login("root","root")
 
-print("\n Register Graph \n")
-client.register_Workflow(graph,"graph_sample")
+#print("\n Register Graph \n")
+#client.register_Workflow(graph,"graph_sample")
 
 
 print("\n Literal to Search on PEs \n")
@@ -508,18 +521,22 @@ results=client.search_Registry_Semantic("checks prime numbers","pe")
 for r in results:
     print(r)
 
-#print("\n Code to Text Search (Code Recommendation) on PEs \n")
+print("\n Code to Text Search (Code Recommendation) on PEs \n")
 results=client.code_Recommendation("random.randint(1, 1000)","pe")
 for r in results:
     print(r)
 
 #SIMPLE (Sequential)
-client.run(graph,input=100)
+print("\n Running the Workflow Sequentially\n")
+r=client.run(graph,input=100)
+print(r)
 
 #MULTI
+print("\n Running the Workflow in Parallel - Multi mapping\n")
 client.run_multiprocess(graph,input=100)
 
 #DYNAMIC (Redis)
+print("\n Running the Workflow Dynamically - Redis mapping\n")
 client.run_dynamic(graph,input=100)
 ```
 
