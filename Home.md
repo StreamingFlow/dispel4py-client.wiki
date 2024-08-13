@@ -13,9 +13,32 @@
  * Finally install the **execution-engine** (if you configure laminar locally (e.g. laptop), do this in another terminal tab), using the [execution engine](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#laminar-execution-instructions). 
      * **Recommendation**: Use the [Dockerized option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution) for installation. 
     * **Note**: For local installations, ensure that the server’s Docker Compose is running continuously.
-    *  ** **Important**:  Configure the `multi` and `dynamic` mappings (e.g number of processes, redis_ip, redis_port) in the [config.ini](https://github.com/StreamingFlow/dispel4py-execution/blob/main/config.ini) file as per your requirements.
+    * **Important**:  Configure the `multi` and `dynamic` mappings (e.g number of processes, redis_ip, redis_port) in the [config.ini](https://github.com/StreamingFlow/dispel4py-execution/blob/main/config.ini) file as per your requirements.
 
+## Running the Server and Execution Engine
 
+To ensure smooth operation of the Laminar framework, it is essential to keep both the server and the execution engine running continuously.
+
+### Local Installation:
+
+#### Running the Server and Execution Engine:
+We recommend running the server and execution engine in two separate terminal tabs.
+In each tab, navigate to the respective directories and start the services using the following command:
+```
+docker-compose up
+```
+
+#### Rebuilding the Docker Containers:
+If you need to rebuild the Docker containers (for instance, after making configuration changes), you can do so by following these steps:
+First, bring down the running containers:
+```
+docker-compose down
+```
+Then, rebuild and start the containers:
+```
+docker-compose up --build
+```
+By following these steps, you can ensure that the server and execution engine are properly configured and running efficiently.
 
 ## CLI Options (laminar.py)
 
