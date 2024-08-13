@@ -531,13 +531,16 @@ graph.connect(isprime, 'output', printprime, 'input')
 client = d4pClient()
 
 #Create User and Login 
-#print("\n Create User and Login \n")
-#client.register("root","root")
+print("\n Create User and Login \n")
+client.register("root","root")
 
 client.login("root","root")
 
-#print("\n Register Graph \n")
-#client.register_Workflow(graph,"graph_sample")
+print("\n Register Graph with automatic description generated \n")
+client.register_Workflow(graph,"graph_sample")
+
+#print("\n Register Graph given a description manually\n")
+#client.register_Workflow(graph,"graph_sample", description="a workflow that produce random number and print only the prime ones.")
 
 
 print("\n Literal to Search on PEs \n")
