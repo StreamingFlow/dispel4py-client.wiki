@@ -166,6 +166,7 @@ Found workflows
 • wordcount_wf - WorkflowGraph (ID 192)
 ```
 * describe <pe_or_workflow_name_or_id> <--source code>: Provides a detailed description of a specific PE or workflow. If flag --source_code or -sc, is provided, the source code of the workflow or PE will be printed. 
+
 ```
 (laminar) help describe
 It provides the information on PEs or workflow by its name
@@ -396,6 +397,22 @@ Average temperature of last 5 readings: 26.24122373222
 Average temperature of last 5 readings: 25.25861689112
 AggregateDataPE10 (rank 7): Processed 500 iterations.
 AggregateDataPE10 (rank 8): Processed 500 iterations.
+```
+
+* update_pe_description <pe_id>: Update the pe description. It also updates automatically its embeddings.
+``` 
+(laminar) help update_pe_description
+Updates the description of a PE by Id
+Usage: update_pe_description [pe_id] [new_description]
+(laminar) update_pe_description 189 "PE manual description"
+```
+
+* update_workflow_description <workflow_id>: Update the pe description. It also updates automatically its embeddings.
+``` 
+(laminar) help update_workflow_description
+Updates the description of a workflow by Id
+Usage: update_workflow_description [workflow_id] [new_description]
+(laminar) update_workflow_description 192 "Workflow manual description"
 ```
 
 ## Using Client Functions in Notebooks and Scripts (client.py)
