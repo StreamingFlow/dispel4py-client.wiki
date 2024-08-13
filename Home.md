@@ -364,45 +364,63 @@ This section covers how to use the client functions provided by client.py direct
 
 * Registering a PE:
 ```
-from client import register_pe
+from dispel4py.base import ProducerPE, IterativePE, ConsumerPE
+from dispel4py.workflow_graph import WorkflowGraph
+from client import d4pClient,Process
 
-response = register_pe('example_pe.py')
-print(response)
+....
+producer = NumberProducer()
+isprime = IsPrime()
+printprime = PrintPrime()
+
+graph = WorkflowGraph()
+graph.connect(producer, 'output', isprime, 'input')
+graph.connect(isprime, 'output', printprime, 'input')
+
+client = d4pClient()
+
+#Create User and Login 
+print("\n Create User and Login \n")
+client.register("root","root")
+client.login("root","root")
+
+print("\n Register a PE \n")
+client.register_pe(isprime,"isprime")
+
 ```
 
 * Registering a Workflow:
 
 ```
-from client import register_workflow
+client = d4pClient()
 
-response = register_workflow('example_workflow.py')
-print(response)
+print("\n Register Graph \n")
+client.register_Workflow(graph,"graph_sample")
 ```
 
 * Getting Details of a PE:
 
 ```
-from client import get_pe
-
-pe_details = get_pe('example_pe')
+client = d4pClient()
+pe_details = client.get_pe('isprime')
 print(pe_details)
 ```
 
 * Getting Details of a Workflow:
 
 ```
-from client import get_workflow
+client = d4pClient()
 
-workflow_details = get_workflow('example_workflow')
+workflow_details = client.get_workflow('graph_sample')
 print(workflow_details)
 ```
 
-* Performing a Semantic Search:
+* Performing a Semantic Search on a PE:
 
 ```
-from client import search_registry_semantic
+client = d4pClient()
 
-results = search_registry_semantic("anomaly detection")
+results = client.search_registry_semantic("anomaly detection", "pe")
 for result in results:
     print(result)
 ```
@@ -410,36 +428,99 @@ for result in results:
 * Running a Workflow:
 
 ```
-from client import run_workflow
+client = d4pClient()
 
-run_response = run_workflow('example_workflow', execution_mode='multiprocess')
+# running the workflow with simple mapping (sequential)
+run_response = client.run('graph_sample', input=5)
+print(run_response)
+
+# running the workflow with multiprocess mapping
+run_response = client.run_multiprocess('graph_sample', input=5)
+print(run_response)
+
+# running the workflow with dynamic mapping (redis )
+run_response = client.run_dynamic('graph_sample', input=5)
 print(run_response)
 ```
 
-### Examples
-
-* Example 1: Registering and Searching for a PE
-```
-from client import register_pe, search_registry_literal
-
-# Register a PE
-register_pe('IsPrime.py')
-
-# Search for the PE
-search_results = search_registry_literal('prime')
-print(search_results)
-```
-
-* Example 2: Running a Workflow
+### Example
 
 ```
-from client import register_workflow, run_workflow
+from dispel4py.base import ProducerPE, IterativePE, ConsumerPE
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
 
-# Register a workflow
-register_workflow('AstroPhysics.py')
+class NumberProducer(ProducerPE):
+    def __init__(self):
+        ProducerPE.__init__(self)
+        
+    def _process(self, inputs):
+        # this PE produces one input
+        result= random.randint(1, 1000)
+        return result
 
-# Run the workflow in parallel mode
-run_workflow('AstroPhysics', execution_mode='multiprocess')
+class IsPrime(IterativePE):
+    def __init__(self):
+        IterativePE.__init__(self)
+    def _process(self, num):
+        # this PE consumes one input and produces one output
+        print("before checking data - %s - is prime or not\n" % num, end="")
+        if all(num % i != 0 for i in range(2, num)):
+            return num
+
+class PrintPrime(ConsumerPE):
+    def __init__(self):
+        ConsumerPE.__init__(self)
+    def _process(self, num):
+        # this PE consumes one input
+        print("the num %s is prime\n" % num, end="")
+
+
+producer = NumberProducer()
+isprime = IsPrime()
+printprime = PrintPrime()
+
+graph = WorkflowGraph()
+graph.connect(producer, 'output', isprime, 'input')
+graph.connect(isprime, 'output', printprime, 'input')
+
+
+client = d4pClient()
+
+#Create User and Login 
+print("\n Create User and Login \n")
+client.register("root","root")
+client.login("root","root")
+
+print("\n Register Graph \n")
+client.register_Workflow(graph,"graph_sample")
+
+
+print("\n Literal to Search on PEs \n")
+results=client.search_Registry_Literal("prime","pe")
+for r in results:
+    print(r)
+
+
+print("\n Text to Code Search on PEs\n")
+results=client.search_Registry_Semantic("checks prime numbers","pe")
+for r in results:
+    print(r)
+
+#print("\n Code to Text Search (Code Recommendation) on PEs \n")
+results=client.code_Recommendation("random.randint(1, 1000)","pe")
+for r in results:
+    print(r)
+
+#SIMPLE (Sequential)
+client.run(graph,input=100)
+
+#MULTI
+client.run_multiprocess(graph,input=100)
+
+#DYNAMIC (Redis)
+client.run_dynamic(graph,input=100)
 ```
 
 
