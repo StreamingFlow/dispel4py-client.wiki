@@ -126,11 +126,11 @@ Description: check if the num is prime or not
 
 Result 13: ID: 192
 Workflow Name: wordcount_wf
-Description: This function is a utility function to add a count of words in the input file.
+Description: A workflow that counts the number of words received in the input file.
 
 Result 14: ID: 198
 Workflow Name: sensorWorkflow
-Description: This function is called to read the data from a file in the current directory and write the
+Description: A workflow that reads the data from a file in the current directory and write the results.
 
 <module_name_1723494432_0.IsPrime object at 0x331bb4e50>
 <module_name_1723494432_0.NumberProducer object at 0x331abcb20>
@@ -249,7 +249,7 @@ Description: A pe to check if the PE has a sequence of words.
 
 Result 4: ID: 192
 Workflow Name: wordcount_wf
-Description: This function is a utility function to add a count of words in the input file.
+Description: A workflow that counts the number of words received in the input file.
 
 [<module_name_1723495120_0.CountWords object at 0x331c16230>, <module_name_1723495120_0.SplitWords object at 0x331c16770>, <module_name_1723495326_3.IsPrime object at 0x331c15c30>, <dispel4py.workflow_graph.WorkflowGraph object at 0x331c14790>]
 ```
