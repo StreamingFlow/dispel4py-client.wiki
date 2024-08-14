@@ -1,6 +1,4 @@
-# Usuar Manual
-
-## Installation Steps
+# Installation Steps
 
  * First, follow the instructions provided in the [the client](https://github.com/StreamingFlow/dispel4py-client?tab=readme-ov-file#laminar-client-instructions)
     * **Important**: Configure the `SERVER_URL` in [config.ini](https://github.com/StreamingFlow/dispel4py-client/blob/main/config.ini) file as per your server's address. By default, it is set for local operation.
@@ -19,16 +17,16 @@
 
 To ensure smooth operation of the Laminar framework, it is essential to keep both the server and the execution engine running continuously.
 
-### Local Installation:
+## Local Installation:
 
-#### Running the Server and Execution Engine:
+### Running the Server and Execution Engine:
 We recommend running the server and execution engine in two separate terminal tabs.
 In each tab, navigate to the respective directories and start the services using the following command:
 ```
 docker-compose up
 ```
 
-#### Rebuilding the Docker Containers:
+### Rebuilding the Docker Containers:
 If you need to rebuild the Docker containers (for instance, after making configuration changes), you can do so by following these steps:
 First, bring down the running containers:
 ```
@@ -52,7 +50,7 @@ docker-compose up --build
 
 After this process will stop and remove all containers, delete associated volumes, and clean up unused Docker objects such as images and networks. Afterward, the system will rebuild and start fresh, ensuring that all previous data is completely erased and a new, clean environment is initialized.
 
-## CLI Options (laminar.py)
+# CLI Options (laminar.py)
 
 This section provides a comprehensive overview of the Command Line Interface (CLI) options available in the laminar.py script. These commands allow users to interact with the Laminar framework to manage and execute workflows and Processing Elements (PEs).
 
@@ -427,7 +425,7 @@ Usage: update_workflow_description [workflow_id] [new_description]
 (laminar) update_workflow_description 192 "Workflow manual description"
 ```
 
-## Using Client Functions in Notebooks and Scripts (client.py)
+# Using Client Functions in Notebooks and Scripts (client.py)
 
 This section covers how to use the client functions provided by client.py directly in [Python scripts](https://github.com/StreamingFlow/dispel4py-client/blob/main/CLIENT_EXAMPLES/sample.py) or [Jupyter notebooks](https://github.com/StreamingFlow/dispel4py-client/blob/main/Laminar_Notebook_Sample.ipynb). These functions provide more granular control over workflows and PEs. Here is the current list of client functions:
 
@@ -452,7 +450,7 @@ This section covers how to use the client functions provided by client.py direct
 * remove_Workflow: Deletes an existing workflow
 * remove_All: Deletes all PEs and workflows
 
-### Basic Operations:
+## Operations:
 
 * Registering a user, login a user, and registering a PE:
 ```
