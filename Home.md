@@ -419,27 +419,26 @@ Usage: update_workflow_description [workflow_id] [new_description]
 
 This section covers how to use the client functions provided by client.py directly in Python scripts or Jupyter notebooks. These functions provide more granular control over workflows and PEs. Here is the current list of client functions:
 
-* register: Registers a new user 
-* login: Logs in an existing user 
-* register_PE :  Registers a new PE 
-* register_Workflow:  Registers a new workflow 
-* get_PE:  Retrieves a PE by name or ID 
-* get_Workflow : Retrieves a workflow by name or ID 
-* get_PEs_By_Workflow: Retrieves all PEs associated with a workflow 
-* get_Registry:  Retrieves all items in the registry
-* describe: Provides a description of a PE or workflow 
-* update_PE_Description: Updates a PE's description 
-* update_Workflow_Description: Updates a workflow's description 
-* remove_PE: Removes an existing PE 
-* remove_Workflow:  Removes an existing workflow 
-* remove_All: Removes all PEs and workflows 
-* search_Registry_Literal: Performs a literal search 
-* search_Registry_Semantic: Performs a semantic search 
-* code_Recommendation: Performs a code recommendation 
-* run: Executes a workflow sequentially 
-* run_multiprocess: Executes a workflow in parallel 
-* run_dynamic: Executes a workflow using REDIS 
-
+* register: Creates a new user account
+* login: Authenticates an existing user
+* register_PE: Adds a new Processing Element (PE) to the registry
+* register_Workflow: Adds a new workflow to the registry
+* get_PE: Fetches a PE from the registry by its name or ID
+* get_Workflow: Fetches a workflow from the registry by its name or ID
+* get_PEs_By_Workflow: Retrieves all PEs from the registry linked to a specific workflow
+* get_Registry: Fetches all items stored in the registry
+* describe: Provides details about a PE or workflow stored in the registry
+* search_Registry_Literal: Conducts an exact match search
+* search_Registry_Semantic: Conducts a semantic search
+* code_Recommendation: Generates a code recommendation
+* run: Runs a workflow in sequence
+* run_multiprocess: Runs a workflow concurrently
+* run_dynamic: Runs a workflow with REDIS
+* update_PE_Description: Modifies a PE's description
+* update_Workflow_Description: Modifies a workflow's description
+* remove_PE: Deletes an existing PE
+* remove_Workflow: Deletes an existing workflow
+* remove_All: Deletes all PEs and workflows
 
 ### Basic Operations:
 
@@ -495,6 +494,86 @@ client = d4pClient()
 workflow_details = client.get_workflow('graph_sample')
 print(workflow_details)
 ```
+
+* Getting PEs from the registry, constructing a workflow, and running it:
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+        
+
+producer = client.get_PE("NumberProducer")[0]
+isprime = client.get_PE("IsPrime")[0]
+printprime = client.get_PE("PrintPrime")[0]
+        
+print(producer)
+
+new_graph = WorkflowGraph()
+new_graph.connect(producer, 'output', isprime, 'input')
+new_graph.connect(isprime, 'output', printprime, 'input')
+        
+print("\n Running the Workflow Sequentially\n")
+client.run(new_graph,input=100) 
+```                                    
+
+* Retrieving a Workflow from the Registry and running it:
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+graph_sample = client.get_Workflow('graph_sample')[0]
+print(graph_sample)
+
+print("\n Running the Workflow Sequentially\n")
+client.run(graph_sample,input=100)
+```
+
+* Getting all PEs from a given Workflow:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+pes = client.get_PEs_By_Workflow('graph_sample')
+for pe in pes:
+    print(pe)
+```
+
+* Getting all the elements from a Registry:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+registry = client.get_Registry()
+for elem in registry:
+    print(elem)
+``` 
+
+* describing a PE and printing its source code:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+
+data = client.get_PE("IsPrime")
+isprime = data[0]
+sc = data[1]
+client.describe(isprime, sc, include_source_code=True)
+```                                  
 
 * Performing a Semantic Search on a PE:
 
@@ -610,6 +689,67 @@ client.run_multiprocess(graph,input=100)
 #DYNAMIC (Redis)
 print("\n Running the Workflow Dynamically - Redis mapping\n")
 client.run_dynamic(graph,input=100)
+```
+
+* Update PE description - it needs the ID of the PE:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+client.update_PE_Description(218, "new PE description")
+```
+
+* Update Workflow description - it needs the ID of the Workflow:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+client.update_PE_Description(218, "new description")
+```
+
+* removing a PE - it needs the ID of the PE:
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+
+r=client.remove_PE(218)
+```
+
+* removing a Workflow - it needs the ID of the Workflow:
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+
+r=client.remove_PE(217)
+```
+* removing all PEs and Worklfows
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+
+r=client.remove_All()
 ```
 
 
