@@ -40,7 +40,7 @@ By following these steps, you can ensure that the server and execution engine ar
 
 ### Deleting the registry
 
-To completely delete the registry data, follow these steps:
+To completely delete the registry data, ensure you are working with the server's docker-compose (not the one for the execution engine). Follow these steps:
 
 ```
 docker-compose down -v
