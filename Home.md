@@ -69,7 +69,9 @@ Welcome to the Laminar CLI
 
 ## CLI Commands
 
-### help: Displays the available commands and their usage.
+### help
+
+Displays the available commands and their usage.
 ```
 (laminar) help
 
@@ -81,7 +83,9 @@ help                 register_workflow  semantic_search
 list                 remove_all         update_pe_description      
 literal_search       remove_pe          update_workflow_description
 ```
-### list: List all the PEs and Workflows of the registry. 
+### list
+
+List all the PEs and Workflows of the registry. 
 ```
 (laminar) list
 
@@ -158,7 +162,9 @@ Description: A workflow that reads the data from a file in the current directory
 <dispel4py.workflow_graph.WorkflowGraph object at 0x3309d6cb0>
 <dispel4py.workflow_graph.WorkflowGraph object at 0x331c64a90>
 ```
-* register_pe <pe_file>: Registers a new Processing Element (PE) using the specified PE file. If any of the PEs are already registered, the command won't register them again. 
+### register_pe <pe_file>
+
+Registers a new Processing Element (PE) using the specified PE file. If any of the PEs are already registered, the command won't register them again. 
 ```
 (laminar) register_pe isprimePE.py
 • IsPrime - IsPrime (ID 199)
@@ -166,7 +172,9 @@ Description: A workflow that reads the data from a file in the current directory
 • PrintPrime - PrintPrime (ID 201)
 
 ```
-* register_workflow <workflow_file>: Registers a new workflow from the specified file. If the workflow or any of its PEs are already registered, the command won't register them again. 
+### register_workflow <workflow_file>
+
+Registers a new workflow from the specified file. If the workflow or any of its PEs are already registered, the command won't register them again. 
 ```
 (laminar) register_workflow wordcount_wf.py
 Found PEs
@@ -176,7 +184,9 @@ Found PEs
 Found workflows
 • wordcount_wf - WorkflowGraph (ID 192)
 ```
-* describe <pe_or_workflow_name_or_id> <--source code>: Provides a detailed description of a specific PE or workflow. If flag --source_code or -sc, is provided, the source code of the workflow or PE will be printed. 
+### describe <pe_or_workflow_name_or_id> <--source code>
+
+Provides a detailed description of a specific PE or workflow. If flag --source_code or -sc, is provided, the source code of the workflow or PE will be printed. 
 
 ```
 (laminar) help describe
@@ -210,20 +220,28 @@ class CountWords(GenericPE):
         print(self.count)
         self.write('output', self.count)
 ```
-* remove_pe <pe_name_or_id>: Removes a PE from the registry.
+### remove_pe <pe_name_or_id>
+
+Removes a PE from the registry.
 ```
 (laminar) remove_pe 190
 ```
 
-* remove_workflow <workflow_name_or_id>: Removes a workflow from the registry.
+### remove_workflow <workflow_name_or_id>
+
+Removes a workflow from the registry.
 ```
 (laminar) remove_workflow 188
 ```
-* remove_all: Removes all PEs and workflows from the registry.
+### remove_all
+
+Removes all PEs and workflows from the registry.
 ```
 (laminar) remove_all
 ```
-* literal_search <search_term>: Performs a literal search in the registry.
+### literal_search <search_term>
+
+Performs a literal search in the registry.
 ```
 (laminar) help literal_search
 Searches the registry for workflows and processing elements matching the search term in the name or description.
@@ -266,7 +284,9 @@ Description: A workflow that counts the number of words received in the input fi
 [<module_name_1723495120_0.CountWords object at 0x331c16230>, <module_name_1723495120_0.SplitWords object at 0x331c16770>, <module_name_1723495326_3.IsPrime object at 0x331c15c30>, <dispel4py.workflow_graph.WorkflowGraph object at 0x331c14790>]
 ```
 
-* search_semantic <search_term>: Performs a semantic search in the registry
+### search_semantic <search_term>
+
+Performs a semantic search in the registry
 ```
 (laminar) help semantic_search
 Searches the registry for workflows and processing elements matching semantically the search term.
@@ -322,8 +342,9 @@ class AnomalyDetectionPE(IterativePE):
         return data
 ```
 
-* code_recommendation <code_snippet>: Recommends code snippets based on the provided code snippet.
+### code_recommendation <code_snippet>
 
+Recommends code snippets based on the provided code snippet.
 ```
 (laminar) help code_recommendation
 Provides code recommdations from registered workflows and processing elements matching the code snippet.
@@ -360,8 +381,9 @@ Pruning 2 [1, 2]
 2   194          AlertingPE                                  AlertingPE class.    5.0           def _process(self, data):
 [<module_name_1723495129_1.AnomalyDetectionPE object at 0x331c718a0>, <module_name_1723495129_1.AnomalyDetectionPE object at 0x331c733d0>, <module_name_1723495120_0.CountWords object at 0x331c73580>, <module_name_1723495129_1.AlertingPE object at 0x331c717e0>]
 ```
-* run_workflow <workflow_name_or_id> <execution_mode>: Executes a workflow in the specified mode (sequential, multiprocess, redis).
-bash
+### run_workflow <workflow_name_or_id> <execution_mode>
+
+Executes a workflow in the specified mode (sequential, multiprocess, redis).
 ```
 (laminar) help run
 
@@ -410,7 +432,9 @@ AggregateDataPE10 (rank 7): Processed 500 iterations.
 AggregateDataPE10 (rank 8): Processed 500 iterations.
 ```
 
-* update_pe_description <pe_id>: Update the pe description. It also updates automatically its embeddings.
+### update_pe_description <pe_id>
+
+Update the pe description. It also updates automatically its embeddings.
 ``` 
 (laminar) help update_pe_description
 Updates the description of a PE by Id
@@ -418,7 +442,9 @@ Usage: update_pe_description [pe_id] [new_description]
 (laminar) update_pe_description 189 "PE manual description"
 ```
 
-* update_workflow_description <workflow_id>: Update the pe description. It also updates automatically its embeddings.
+### update_workflow_description <workflow_id>
+
+Update the pe description. It also updates automatically its embeddings.
 ``` 
 (laminar) help update_workflow_description
 Updates the description of a workflow by Id
@@ -453,7 +479,7 @@ This section covers how to use the client functions provided by client.py direct
 
 ## Operations:
 
-* Registering a user, login a user, and registering a PE:
+### Registering a user, login a user, and registering a PE
 ```
 from dispel4py.base import ProducerPE, IterativePE, ConsumerPE
 from dispel4py.workflow_graph import WorkflowGraph
@@ -480,7 +506,7 @@ client.register_pe(isprime,"isprime")
 
 ```
 
-* Registering a Workflow:
+### Registering a Workflow
 
 ```
 ...
@@ -490,7 +516,7 @@ print("\n Register Graph \n")
 client.register_Workflow(graph,"graph_sample")
 ```
 
-* Getting Details of a PE:
+### Getting Details of a PE
 
 ```
 from client import d4pClient
@@ -500,7 +526,7 @@ pe_details = client.get_PE('isprime')
 print(pe_details)
 ```
 
-* Getting Details of a Workflow:
+### Getting Details of a Workflow
 
 ```
 from client import d4pClient
@@ -510,7 +536,7 @@ workflow_details = client.get_Workflow('graph_sample')
 print(workflow_details)
 ```
 
-* Getting PEs from the registry, constructing a workflow, and running it:
+### Getting PEs from the registry, constructing a workflow, and running it
 ```
 from client import d4pClient
 client = d4pClient()
@@ -529,7 +555,7 @@ print("\n Running the Workflow Sequentially\n")
 client.run(new_graph,input=100) 
 ```                                    
 
-* Retrieving a Workflow from the Registry:
+### Retrieving a Workflow from the Registry
 ```
 from client import d4pClient
 client = d4pClient()
@@ -538,7 +564,7 @@ client.login("root","root")
 graph_sample = client.get_Workflow('graph_sample')[0]
 ```
 
-* Getting all PEs from a given Workflow:
+### Getting all PEs from a given Workflow
 ```
 from client import d4pClient
 
@@ -549,7 +575,7 @@ for pe in pes:
     print(pe)
 ```
 
-* Getting all the elements from a Registry:
+### Getting all the elements from a Registry
 ```
 from client import d4pClient
 
@@ -560,7 +586,7 @@ for elem in registry:
     print(elem)
 ``` 
 
-* describing a PE and printing its source code:
+### Describing a PE and printing its source code
 ```
 from client import d4pClient
 
@@ -572,7 +598,7 @@ sc = data[1]
 client.describe(isprime, sc, include_source_code=True)
 ```                                  
 
-* Performing a Semantic Search on a PE:
+### Performing a Semantic Search on a PE
 
 ```
 client = d4pClient()
@@ -582,7 +608,7 @@ for result in results:
     print(result)
 ```
 
-* Running a Workflow:
+### Running a Workflow
 
 ```
 ... 
@@ -606,7 +632,10 @@ print(run_response)
 run_response = client.run_dynamic('graph_sample', input=5)
 print(run_response)
 ```
-* Update PE description - it needs the ID of the PE:
+
+### Update PE description 
+
+It needs the ID of the PE
 ```
 from client import d4pClient
 
@@ -615,7 +644,9 @@ client.login("root","root")
 client.update_PE_Description(218, "new PE description")
 ```
 
-* Update Workflow description - it needs the ID of the Workflow:
+### Update Workflow description 
+
+It needs the ID of the Workflow:
 ```
 from client import d4pClient
 
@@ -624,7 +655,9 @@ client.login("root","root")
 client.update_Workflow_Description(217, "new description")
 ```
 
-* removing a PE - it needs the ID of the PE:
+### Removing a PE 
+
+It needs the ID of the PE:
 ```
 from client import d4pClient
 
@@ -633,7 +666,9 @@ client.login("root","root")
 r=client.remove_PE(218)
 ```
 
-* removing a Workflow - it needs the ID of the Workflow:
+### Removing a Workflow 
+
+It needs the ID of the Workflow:
 ```
 from client import d4pClient
 
@@ -641,7 +676,8 @@ client = d4pClient()
 client.login("root","root")
 r=client.remove_PE(217)
 ```
-* removing all PEs and Worklfows
+### Removing all PEs and Worklfows
+
 ```
 from client import d4pClient
 
@@ -650,7 +686,7 @@ client.login("root","root")
 r=client.remove_All()
 ```
 
-### Example
+## Example
 
 ```
 from dispel4py.base import ProducerPE, IterativePE, ConsumerPE
