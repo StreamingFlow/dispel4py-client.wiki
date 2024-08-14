@@ -67,8 +67,9 @@ Welcome to the Laminar CLI
 (laminar) 
 ```
 
-CLI Commands
-* help: Displays the available commands and their usage.
+## CLI Commands
+
+### help: Displays the available commands and their usage.
 ```
 (laminar) help
 
@@ -80,7 +81,7 @@ help                 register_workflow  semantic_search
 list                 remove_all         update_pe_description      
 literal_search       remove_pe          update_workflow_description
 ```
-* list: List all the PEs and Workflows of the registry. 
+### list: List all the PEs and Workflows of the registry. 
 ```
 (laminar) list
 
