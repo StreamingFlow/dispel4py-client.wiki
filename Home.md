@@ -495,7 +495,7 @@ print(pe_details)
 from client import d4pClient
 client = d4pClient()
 client.login("root","root")
-workflow_details = client.get_workflow('graph_sample')
+workflow_details = client.get_Workflow('graph_sample')
 print(workflow_details)
 ```
 
