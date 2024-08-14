@@ -417,7 +417,7 @@ Usage: update_workflow_description [workflow_id] [new_description]
 
 ## Using Client Functions in Notebooks and Scripts (client.py)
 
-This section covers how to use the client functions provided by client.py directly in Python scripts or Jupyter notebooks. These functions provide more granular control over workflows and PEs. Here is the current list of client functions:
+This section covers how to use the client functions provided by client.py directly in [Python scripts](https://github.com/StreamingFlow/dispel4py-client/blob/main/CLIENT_EXAMPLES/sample.py) or [Jupyter notebooks](https://github.com/StreamingFlow/dispel4py-client/blob/main/Laminar_Notebook_Sample.ipynb). These functions provide more granular control over workflows and PEs. Here is the current list of client functions:
 
 * register: Creates a new user account
 * login: Authenticates an existing user
