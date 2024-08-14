@@ -610,7 +610,7 @@ from client import d4pClient
 
 client = d4pClient()
 client.login("root","root")
-client.update_PE_Description(218, "new description")
+client.update_Workflow_Description(217, "new description")
 ```
 
 * removing a PE - it needs the ID of the PE:
