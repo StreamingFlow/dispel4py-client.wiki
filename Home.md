@@ -472,8 +472,9 @@ client.register_pe(isprime,"isprime")
 * Registering a Workflow:
 
 ```
+...
 client = d4pClient()
-
+client.login("root","root")
 print("\n Register Graph \n")
 client.register_Workflow(graph,"graph_sample")
 ```
@@ -482,6 +483,7 @@ client.register_Workflow(graph,"graph_sample")
 
 ```
 client = d4pClient()
+client.login("root","root")
 pe_details = client.get_pe('isprime')
 print(pe_details)
 ```
@@ -489,28 +491,23 @@ print(pe_details)
 * Getting Details of a Workflow:
 
 ```
+...
 client = d4pClient()
-
+client.login("root","root")
 workflow_details = client.get_workflow('graph_sample')
 print(workflow_details)
 ```
 
 * Getting PEs from the registry, constructing a workflow, and running it:
 ```
-from dispel4py.workflow_graph import WorkflowGraph
-import random
-from client import d4pClient,Process
-
-
+...
 client = d4pClient()
 client.login("root","root")
-        
-
+       
 producer = client.get_PE("NumberProducer")[0]
 isprime = client.get_PE("IsPrime")[0]
 printprime = client.get_PE("PrintPrime")[0]
         
-print(producer)
 
 new_graph = WorkflowGraph()
 new_graph.connect(producer, 'output', isprime, 'input')
@@ -522,17 +519,11 @@ client.run(new_graph,input=100)
 
 * Retrieving a Workflow from the Registry and running it:
 ```
-from dispel4py.workflow_graph import WorkflowGraph
-import random
-from client import d4pClient,Process
-
-
+...
 client = d4pClient()
 client.login("root","root")
 
 graph_sample = client.get_Workflow('graph_sample')[0]
-print(graph_sample)
-
 print("\n Running the Workflow Sequentially\n")
 client.run(graph_sample,input=100)
 ```
@@ -567,8 +558,6 @@ from client import d4pClient
 
 client = d4pClient()
 client.login("root","root")
-
-
 data = client.get_PE("IsPrime")
 isprime = data[0]
 sc = data[1]
@@ -578,8 +567,9 @@ client.describe(isprime, sc, include_source_code=True)
 * Performing a Semantic Search on a PE:
 
 ```
+...
 client = d4pClient()
-
+client.login("root","root")
 results = client.search_registry_semantic("anomaly detection", "pe")
 for result in results:
     print(result)
@@ -588,8 +578,9 @@ for result in results:
 * Running a Workflow:
 
 ```
+...
 client = d4pClient()
-
+client.login("root","root")
 # running the workflow with simple mapping (sequential)
 run_response = client.run('graph_sample', input=5)
 print(run_response)
@@ -601,6 +592,66 @@ print(run_response)
 # running the workflow with dynamic mapping (redis )
 run_response = client.run_dynamic('graph_sample', input=5)
 print(run_response)
+```
+* Update PE description - it needs the ID of the PE:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+client.update_PE_Description(218, "new PE description")
+```
+
+* Update Workflow description - it needs the ID of the Workflow:
+```
+from client import d4pClient
+
+client = d4pClient()
+client.login("root","root")
+
+client.update_PE_Description(218, "new description")
+```
+
+* removing a PE - it needs the ID of the PE:
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+
+r=client.remove_PE(218)
+```
+
+* removing a Workflow - it needs the ID of the Workflow:
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+
+r=client.remove_PE(217)
+```
+* removing all PEs and Worklfows
+```
+from dispel4py.workflow_graph import WorkflowGraph
+import random
+from client import d4pClient,Process
+
+
+client = d4pClient()
+client.login("root","root")
+
+
+r=client.remove_All()
 ```
 
 ### Example
@@ -691,66 +742,7 @@ print("\n Running the Workflow Dynamically - Redis mapping\n")
 client.run_dynamic(graph,input=100)
 ```
 
-* Update PE description - it needs the ID of the PE:
-```
-from client import d4pClient
 
-client = d4pClient()
-client.login("root","root")
-
-client.update_PE_Description(218, "new PE description")
-```
-
-* Update Workflow description - it needs the ID of the Workflow:
-```
-from client import d4pClient
-
-client = d4pClient()
-client.login("root","root")
-
-client.update_PE_Description(218, "new description")
-```
-
-* removing a PE - it needs the ID of the PE:
-```
-from dispel4py.workflow_graph import WorkflowGraph
-import random
-from client import d4pClient,Process
-
-
-client = d4pClient()
-client.login("root","root")
-
-
-r=client.remove_PE(218)
-```
-
-* removing a Workflow - it needs the ID of the Workflow:
-```
-from dispel4py.workflow_graph import WorkflowGraph
-import random
-from client import d4pClient,Process
-
-
-client = d4pClient()
-client.login("root","root")
-
-
-r=client.remove_PE(217)
-```
-* removing all PEs and Worklfows
-```
-from dispel4py.workflow_graph import WorkflowGraph
-import random
-from client import d4pClient,Process
-
-
-client = d4pClient()
-client.login("root","root")
-
-
-r=client.remove_All()
-```
 
 
 
