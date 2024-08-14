@@ -417,7 +417,29 @@ Usage: update_workflow_description [workflow_id] [new_description]
 
 ## Using Client Functions in Notebooks and Scripts (client.py)
 
-This section covers how to use the client functions provided by client.py directly in Python scripts or Jupyter notebooks. These functions provide more granular control over workflows and PEs.
+This section covers how to use the client functions provided by client.py directly in Python scripts or Jupyter notebooks. These functions provide more granular control over workflows and PEs. Here is the current list of client functions:
+
+* register: Registers a new user 
+* login: Logs in an existing user 
+* register_PE :  Registers a new PE 
+* register_Workflow:  Registers a new workflow 
+* get_PE:  Retrieves a PE by name or ID 
+* get_Workflow : Retrieves a workflow by name or ID 
+* get_PEs_By_Workflow: Retrieves all PEs associated with a workflow 
+* get_Registry:  Retrieves all items in the registry
+* describe: Provides a description of a PE or workflow 
+* update_PE_Description: Updates a PE's description 
+* update_Workflow_Description: Updates a workflow's description 
+* remove_PE: Removes an existing PE 
+* remove_Workflow:  Removes an existing workflow 
+* remove_All: Removes all PEs and workflows 
+* search_Registry_Literal: Performs a literal search 
+* search_Registry_Semantic: Performs a semantic search 
+* code_Recommendation: Performs a code recommendation 
+* run: Executes a workflow sequentially 
+* run_multiprocess: Executes a workflow in parallel 
+* run_dynamic: Executes a workflow using REDIS 
+
 
 ### Basic Operations:
 
