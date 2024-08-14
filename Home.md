@@ -443,7 +443,7 @@ This section covers how to use the client functions provided by client.py direct
 
 ### Basic Operations:
 
-* Registering a PE:
+* Registering a user, login a user, and registering a PE:
 ```
 from dispel4py.base import ProducerPE, IterativePE, ConsumerPE
 from dispel4py.workflow_graph import WorkflowGraph
