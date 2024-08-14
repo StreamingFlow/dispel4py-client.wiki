@@ -485,7 +485,7 @@ client.register_Workflow(graph,"graph_sample")
 from client import d4pClient
 client = d4pClient()
 client.login("root","root")
-pe_details = client.get_pe('isprime')
+pe_details = client.get_PE('isprime')
 print(pe_details)
 ```
 
