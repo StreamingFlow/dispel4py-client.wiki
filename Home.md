@@ -40,6 +40,18 @@ docker-compose up --build
 ```
 By following these steps, you can ensure that the server and execution engine are properly configured and running efficiently.
 
+### Deleting the registry
+
+To completely delete the registry data, follow these steps:
+
+```
+docker-compose down -v
+docker system prune -a
+docker-compose up --build
+```
+
+After this process will stop and remove all containers, delete associated volumes, and clean up unused Docker objects such as images and networks. Afterward, the system will rebuild and start fresh, ensuring that all previous data is completely erased and a new, clean environment is initialized.
+
 ## CLI Options (laminar.py)
 
 This section provides a comprehensive overview of the Command Line Interface (CLI) options available in the laminar.py script. These commands allow users to interact with the Laminar framework to manage and execute workflows and Processing Elements (PEs).
