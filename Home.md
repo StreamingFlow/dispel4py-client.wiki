@@ -164,7 +164,7 @@ Description: A workflow that reads the data from a file in the current directory
 ```
 ### register_pe <pe_file>
 
-Registers a new Processing Element (PE) using the specified PE file. If any of the PEs are already registered, the command won't register them again. 
+Registers a new Processing Element (PE) using the specified PE file. If any of the PEs are already registered, the command won't register them again. **Important**: You need to include all the imports necessary for the PE(s) included in the file.
 ```
 (laminar) register_pe isprimePE.py
 • IsPrime - IsPrime (ID 199)
@@ -174,7 +174,7 @@ Registers a new Processing Element (PE) using the specified PE file. If any of t
 ```
 ### register_workflow <workflow_file>
 
-Registers a new workflow from the specified file. If the workflow or any of its PEs are already registered, the command won't register them again. 
+Registers a new workflow from the specified file. If the workflow or any of its PEs are already registered, the command won't register them again. **Important**: You need to include all the imports necessary for the workflow (and its PEs) included in the file.
 ```
 (laminar) register_workflow wordcount_wf.py
 Found PEs
