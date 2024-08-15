@@ -518,7 +518,7 @@ print("\n Register Graph \n")
 #Without the user providing a manual description of the Workflow. Laminar will generate one automatically at the registration time
 client.register_Workflow(graph,"graph_sample")
 #Providing a manual description of the workflow
-#client.register_Workflow(graph, "graph_sample", description="This is workflow that detect prime numbers")
+#client.register_Workflow(graph, "graph_sample", description="This is workflow that detects prime numbers")
 ```
 
 ### Getting Details of a PE
