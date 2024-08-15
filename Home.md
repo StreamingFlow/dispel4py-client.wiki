@@ -502,8 +502,10 @@ client.register("root","root")
 client.login("root","root")
 
 print("\n Register a PE \n")
+#Without the user providing a manual description of the PE. Laminar will generate one automatically at the registration time
 client.register_pe(isprime,"isprime")
-
+#Providing a manual description of the workflow
+client.register_pe(isprime,"isprime", description="A pe that detects if a number is prime")
 ```
 
 ### Registering a Workflow
@@ -513,7 +515,10 @@ client.register_pe(isprime,"isprime")
 client = d4pClient()
 client.login("root","root")
 print("\n Register Graph \n")
+#Without the user providing a manual description of the Workflow. Laminar will generate one automatically at the registration time
 client.register_Workflow(graph,"graph_sample")
+#Providing a manual description of the workflow
+#client.register_Workflow(graph, "graph_sample", description="This is workflow that detect prime numbers")
 ```
 
 ### Getting Details of a PE
