@@ -284,6 +284,7 @@ Description: A workflow that counts the number of words received in the input fi
 [<module_name_1723495120_0.CountWords object at 0x331c16230>, <module_name_1723495120_0.SplitWords object at 0x331c16770>, <module_name_1723495326_3.IsPrime object at 0x331c15c30>, <dispel4py.workflow_graph.WorkflowGraph object at 0x331c14790>]
 ```
 
+
 ### search_semantic <search_term>
 
 Performs a semantic search in the registry
@@ -603,7 +604,20 @@ sc = data[1]
 client.describe(isprime, sc, include_source_code=True)
 ```                                  
 
-### Performing a Semantic Search on a PE
+### Performing a Literal Search
+
+The first parameter is the string used for a literal search. The second parameter defines the search scope: use "pe" to search only within Processing Elements, "workflow" to search exclusively within Workflows, or "both" to search across both. In this example, we are using the "both" option.
+```
+client = d4pClient()
+client.login("root","root")
+results=client.search_Registry_Literal("prime","both")
+for r in results:
+    print(r)
+```
+
+### Performing a Semantic Search 
+
+The first parameter is the string used for a semantic search. The second parameter allows you to specify the search scope: use "pe" to search only within Processing Elements (PEs) or "workflow" to search exclusively within Workflows. In this example, we are using "pe" to search within PEs.
 
 ```
 client = d4pClient()
@@ -613,6 +627,14 @@ for result in results:
     print(result)
 ```
 
+### Performing Code Recommendation
+
+The first parameter is the code snippet used for a code recommendation. The second parameter allows you to specify the search scope:use "pe" to search only within Processing Elements (PEs) or "workflow" to search exclusively within Workflows. In this example, we are using "pe" to search within PEs.
+```
+results=client.code_Recommendation("random.randint(1, 1000)","pe")
+for r in results:
+    print(r)
+```
 ### Running a Workflow
 
 ```
@@ -627,9 +649,7 @@ run_response = client.run('graph_sample', input=5)
 print(run_response)
 
 # running the workflow with multiprocess mapping
-from client import d4pClient
-client = d4pClient()
-client.login("root","root")
+
 run_response = client.run_multiprocess('graph_sample', input=5)
 print(run_response)
 
