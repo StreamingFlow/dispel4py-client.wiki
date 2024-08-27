@@ -50,6 +50,22 @@ docker-compose up --build
 
 After this process will stop and remove all containers, delete associated volumes, and clean up unused Docker objects such as images and networks. Afterward, the system will rebuild and start fresh, ensuring that all previous data is completely erased and a new, clean environment is initialized.
 
+
+# Tested Environments
+
+Laminar has been successfully tested in the following environments:
+
+* Laptops & Operating Systems:
+   ** macOS
+   ** Ubuntu
+
+* Virtual Machines (VMs):
+
+  ** University of St Andrews, School of Computer Science
+  ** [EIDF EPCC)(https://www.epcc.ed.ac.uk/hpc-services/edinburgh-international-data-facility) (University of Edinburgh)
+
+* Both with and without Dockerized options for the server and execution engine
+
 # CLI Options (laminar.py)
 
 This section provides a comprehensive overview of the Command Line Interface (CLI) options available in the laminar.py script. These commands allow users to interact with the Laminar framework to manage and execute workflows and Processing Elements (PEs).
