@@ -6,11 +6,11 @@
 
  * Then install the **sever** (if you configure laminar locally (e.g. laptop), do this in another terminal tab), using the [sever instructions](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#laminar-server-installation-and-execution). 
     * **Recommendation**: Use the [Dockerized option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution) for installation. 
-    * **Note**: For local installations, ensure that the server’s Docker Compose is running continuously.
+    * **Note**: Ensure that the server’s is running continuously.
 
  * Finally install the **execution-engine** (if you configure laminar locally (e.g. laptop), do this in another terminal tab), using the [execution engine](https://github.com/StreamingFlow/dispel4py-execution?tab=readme-ov-file#laminar-execution-instructions). 
      * **Recommendation**: Use the [Dockerized option](https://github.com/StreamingFlow/dispel4py-server?tab=readme-ov-file#docker-execution) for installation. 
-    * **Note**: For local installations, ensure that the server’s Docker Compose is running continuously.
+    * **Note**: Ensure that the engine is running continuously.
     * **Important**:  Configure the `multi` and `dynamic` mappings (e.g number of processes, redis_ip, redis_port) in the [config.ini](https://github.com/StreamingFlow/dispel4py-execution/blob/main/config.ini) file as per your requirements.
 
 ## Running the Server and Execution Engine
@@ -372,8 +372,6 @@ Examples:
   code_recommendation pe code_snippett --embedding_type llm
 
 (laminar) code_recommendation pe "if abs(temp - mean_temp) > self.threshold:" 
-line 1:42 mismatched input '<EOF>' expecting INDENT
-Pruning 2 [1, 2]
 
    peId              peName                                        description  score                          simlarFunc
 0   195  AnomalyDetectionPE                              Anomaly detection PE.    9.0           def _process(self, data):
