@@ -62,7 +62,7 @@ Laminar has been successfully tested in the following environments:
 * Virtual Machines (VMs):
 
   * University of St Andrews, School of Computer Science
-  * [EIDF EPCC)(https://www.epcc.ed.ac.uk/hpc-services/edinburgh-international-data-facility) (University of Edinburgh)
+  * [EIDF EPCC](https://www.epcc.ed.ac.uk/hpc-services/edinburgh-international-data-facility) (University of Edinburgh)
 
 * Both with and without Dockerized options for the server and execution engine
 
