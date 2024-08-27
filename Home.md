@@ -56,13 +56,13 @@ After this process will stop and remove all containers, delete associated volume
 Laminar has been successfully tested in the following environments:
 
 * Laptops & Operating Systems:
-   ** macOS
-   ** Ubuntu
+   * macOS
+   * Ubuntu
 
 * Virtual Machines (VMs):
 
-  ** University of St Andrews, School of Computer Science
-  ** [EIDF EPCC)(https://www.epcc.ed.ac.uk/hpc-services/edinburgh-international-data-facility) (University of Edinburgh)
+  * University of St Andrews, School of Computer Science
+  * [EIDF EPCC)(https://www.epcc.ed.ac.uk/hpc-services/edinburgh-international-data-facility) (University of Edinburgh)
 
 * Both with and without Dockerized options for the server and execution engine
 
